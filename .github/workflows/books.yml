@@ -6,7 +6,7 @@ name: books.js 검사와 목록 이미지
 
 on:
   push:
-    branches: [main]
+    branches: [main, test-actions]
     paths: [books.js, tools/**, .github/workflows/books.yml]
   pull_request:
     paths: [books.js, tools/**, .github/workflows/books.yml]
@@ -30,7 +30,7 @@ jobs:
   images:
     name: 목록 이미지 다시 만들기
     needs: check
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/test-actions')
     runs-on: ubuntu-latest
     permissions:
       contents: write
