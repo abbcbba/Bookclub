@@ -21,6 +21,8 @@
 - `books.js` — 두 페이지가 함께 읽는 책 데이터와 연도별 소개
 - `lists/` — 연도별 읽은 책 목록 이미지 (폰 세로 1080×1920). 메인의 [이미지로 저장] 버튼이 연결됨
 - `tools/year_images.py` — 위 이미지를 `books.js`에서 다시 만드는 스크립트
+- `tools/check_books.py` — `books.js` 형식 검사 (Actions가 자동 실행)
+- `.github/workflows/books.yml` — 책을 올리면 검사하고 목록 이미지를 자동 갱신
 - `og-image.png` — 카카오톡 등에서 링크를 공유할 때 나오는 미리보기 이미지 (1200×630)
 
 ## 책 추가하는 법
@@ -54,7 +56,14 @@
 
 ### 책을 추가한 뒤
 
-`python3 tools/year_images.py`로 그해 목록 이미지를 다시 만들어 함께 올립니다. (글꼴 준비는 스크립트 맨 위 설명 참고)
+`books.js`만 올리면 나머지는 GitHub Actions가 알아서 합니다. (`.github/workflows/books.yml`)
+
+1. **형식 검사**: 쉼표 빠짐, 따옴표, 칸 개수, 날짜, 분류·장르 이름, ISBN 체크숫자 등을 검사합니다. 문제가 있으면 저장소 **Actions** 탭에 빨간 ✗가 뜨고, 몇 번째 줄을 어떻게 고치면 되는지 나옵니다.
+2. **목록 이미지 갱신**: main에 올라가면 책이 바뀐 연도의 `lists/` 이미지를 다시 만들어 `github-actions[bot]` 이름으로 자동 커밋합니다. 1~3분쯤 걸립니다. 다음에 내 컴퓨터에서 작업할 때는 먼저 `git pull`로 받아 오세요.
+
+올리기 전에 직접 확인하고 싶으면 `python3 tools/check_books.py`를 실행합니다.
+이미지를 손으로 만들려면 `python3 tools/year_images.py`를 실행합니다. (글꼴 준비는 스크립트 맨 위 설명 참고)
+`year_images.py`의 디자인을 바꿨을 때는 Actions 탭 → "books.js 검사와 목록 이미지" → **Run workflow**를 누르면 모든 연도를 다시 만듭니다.
 
 ### 새해가 되면
 
