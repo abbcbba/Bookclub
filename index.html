@@ -120,10 +120,10 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .kv b{display:block;font-size:15px;color:var(--ink);font-weight:500;margin-top:2px}
 .kv .hl b{color:var(--on)}
 .same{margin-top:14px;font-size:13px;color:var(--soft)}.same button{color:var(--ink);font-weight:500;text-decoration:underline;text-underline-offset:3px}
-.links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
-.links a{display:block;text-align:center;padding:13px 8px;border-radius:12px;font-size:14px;font-weight:500;text-decoration:none}
+.links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:18px}
+.links a{grid-column:span 3;display:block;text-align:center;padding:13px 8px;border-radius:12px;font-size:14px;font-weight:500;text-decoration:none}
 .links .k{background:var(--ink);color:#fff}.links .a{border:1px solid var(--rule);color:var(--ink)}
-.links a:only-child{grid-column:1/-1}
+.links .t{grid-column:span 2;padding:13px 2px;white-space:nowrap;letter-spacing:-.02em}
 .ai{display:block;margin-top:14px;padding:6px;text-align:center;font-size:14px;color:var(--soft);text-decoration:none}
 .ai+.links{margin-top:6px}.guide+.ai{margin-top:8px}
 .gg{font-weight:600}.gg i{font-style:normal}.gg i:nth-child(1),.gg i:nth-child(4){color:#4285F4}.gg i:nth-child(2),.gg i:nth-child(6){color:#EA4335}.gg i:nth-child(3){color:#FBBC05}.gg i:nth-child(5){color:#34A853}
@@ -292,8 +292,9 @@ function openSheet(b,from){
   +(G[b.title]?'<a class="guide" href="'+G[b.title][0]+'">'+esc(G[b.title][1])+' 보기 →</a>':'')+'<a class="ai" href="https://www.google.com/search?udm=50&amp;q='+encodeURIComponent(b.title+' '+(b.isbn||b.author))+'" target="_blank" rel="noopener"><span class="gg"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></span> AI 모드로 물어보기 →</a>'
   +'<div class="links"><a class="k" href="https://search.kyobobook.co.kr/search?keyword='+kq+'" target="_blank" rel="noopener">교보문고에서 보기</a>'
   +(b.isbn?'<a class="a" href="https://www.aladin.co.kr/shop/wproduct.aspx?ISBN='+b.isbn+'" target="_blank" rel="noopener">알라딘 책 정보</a>':'')
-  +'<a class="a" href="https://www.snlib.go.kr/intro/plusSearchResultList.do?searchType=SIMPLE&amp;searchCategory=BOOK&amp;searchKey=TITLE&amp;searchKeyword='+tq+'" target="_blank" rel="noopener">성남시 도서관</a>'
-  +'<a class="a" href="https://ebook.library.kr/search?searchType=title&amp;keyword='+tq+'" target="_blank" rel="noopener">경기도 전자책</a></div>';
+  +'<a class="a t" href="https://www.snlib.go.kr/intro/plusSearchResultList.do?searchType=SIMPLE&amp;searchCategory=BOOK&amp;searchKey=TITLE&amp;searchKeyword='+tq+'" target="_blank" rel="noopener">성남시 도서관</a>'
+  +'<a class="a t" href="https://vodbook.snlib.go.kr/elibrary-front/search/searchList.ink?schClst=all&amp;schDvsn=000&amp;orderByKey=&amp;schTxt='+tq+'" target="_blank" rel="noopener">성남시 전자책</a>'
+  +'<a class="a t" href="https://ebook.library.kr/search?searchType=title&amp;keyword='+tq+'" target="_blank" rel="noopener">경기도 전자책</a></div>';
  document.body.classList.add('open');
  $('sheet').focus({preventScroll:true});
 }
